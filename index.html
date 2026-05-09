@@ -8,7 +8,7 @@
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Mesto</title>
-    <script type="module" crossorigin src="./assets/index-CC4k6z4U.js"></script>
+    <script type="module" crossorigin src="./assets/index-D7-_5OIb.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DNbS4tJ4.css">
   </head>
   <body class="page">
@@ -22,13 +22,10 @@
       </header>
       <main class="content">
         <section class="profile page__section">
-          <!-- Убрали старую картинку из стилей -->
           <div class="profile__image"></div>
           <div class="profile__info">
-            <!-- Убрали старое имя -->
             <h1 class="profile__title"></h1>
             <button class="profile__edit-button" type="button"></button>
-            <!-- Убрали старое описание -->
             <p class="profile__description"></p>
           </div>
           <button class="profile__add-button" type="button"></button>
@@ -38,15 +35,14 @@
         </section>
       </main>
       <footer class="footer page__section">
-        <p class="footer__copyright">© 2025 Mesto Russia</p>
+        <p class="footer__copyright">© 2026 Mesto Russia</p>
       </footer>
 
-      <!-- Попап редактирования профиля -->
       <div class="popup popup_type_edit">
         <div class="popup__content">
           <button type="button" class="popup__close"></button>
           <h3 class="popup__title">Редактировать профиль</h3>
-          <form class="popup__form" name="edit-profile">
+          <form class="popup__form" name="edit-profile" novalidate>
             <label class="popup__label">
               <input
                 type="text"
@@ -54,7 +50,11 @@
                 id="user-name"
                 class="popup__input popup__input_type_name"
                 placeholder="Имя"
+                minlength="2"
+                maxlength="40"
+                required
               />
+              <span class="popup__error user-name-error"></span>
             </label>
             <label class="popup__label">
               <input
@@ -63,7 +63,11 @@
                 id="user-description"
                 class="popup__input popup__input_type_description"
                 placeholder="Занятие"
+                minlength="2"
+                maxlength="200"
+                required
               />
+              <span class="popup__error user-description-error"></span>
             </label>
             <button
               type="submit"
@@ -75,12 +79,11 @@
         </div>
       </div>
 
-      <!-- Попап добавления карточки -->
       <div class="popup popup_type_new-card">
         <div class="popup__content">
           <button type="button" class="popup__close"></button>
           <h3 class="popup__title">Новое место</h3>
-          <form class="popup__form" name="new-place">
+          <form class="popup__form" name="new-place" novalidate>
             <label class="popup__label">
               <input
                 type="text"
@@ -88,7 +91,11 @@
                 id="place-name"
                 class="popup__input popup__input_type_card-name"
                 placeholder="Название"
+                minlength="2"
+                maxlength="30"
+                required
               />
+              <span class="popup__error place-name-error"></span>
             </label>
             <label class="popup__label">
               <input
@@ -97,7 +104,9 @@
                 id="place-link"
                 class="popup__input popup__input_type_url"
                 placeholder="Ссылка на картинку"
+                required
               />
+              <span class="popup__error place-link-error"></span>
             </label>
             <button
               type="submit"
@@ -109,7 +118,6 @@
         </div>
       </div>
 
-      <!-- Попап с картинкой -->
       <div class="popup popup_type_image">
         <div class="popup__content popup__content_content_image">
           <button type="button" class="popup__close"></button>
@@ -118,12 +126,11 @@
         </div>
       </div>
 
-      <!-- Попап обновления аватара -->
       <div class="popup popup_type_edit-avatar">
         <div class="popup__content">
           <button type="button" class="popup__close"></button>
           <h3 class="popup__title">Обновить аватар</h3>
-          <form class="popup__form" name="edit-avatar">
+          <form class="popup__form" name="edit-avatar" novalidate>
             <label class="popup__label">
               <input
                 type="url"
@@ -131,7 +138,9 @@
                 id="user-avatar"
                 class="popup__input popup__input_type_avatar"
                 placeholder="Ссылка на изображение"
+                required
               />
+              <span class="popup__error user-avatar-error"></span>
             </label>
             <button
               type="submit"
@@ -143,7 +152,6 @@
         </div>
       </div>
 
-      <!-- РАСКОММЕНТИРОВАНО: Попап информации (Вариант 1) -->
       <div class="popup popup_type_info">
         <div class="popup__content popup__content_content_info">
           <button type="button" class="popup__close"></button>
@@ -161,7 +169,6 @@
       <li class="places__item card">
         <img class="card__image" src="" alt="" />
         <div class="card__control">
-          <!-- РАСКОММЕНТИРОВАНО: Кнопка "i" -->
           <button type="button" class="card__control-button card__control-button_type_info"></button>
           <button type="button" class="card__control-button card__control-button_type_delete"></button>
         </div>
@@ -169,14 +176,12 @@
           <h2 class="card__title"></h2>
           <div class="card__likes">
             <button type="button" class="card__like-button"></button>
-            <!-- РАСКОММЕНТИРОВАНО: Счетчик лайков -->
             <p class="card__like-count"></p>
           </div>
         </div>
       </li>
     </template>
 
-    <!-- РАСКОММЕНТИРОВАНО: Шаблоны для Варианта 1 -->
     <template id="popup-info-definition-template">
       <div class="popup__info-item">
         <dt class="popup__info-term"></dt>
